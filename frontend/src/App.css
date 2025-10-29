@@ -1,0 +1,829 @@
+.App {
+  text-align: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  padding: 2rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Patrón simplificado para mejor rendimiento */
+.App::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.App-header {
+  background: rgba(255, 255, 255, 0.98);
+  padding: 3rem;
+  border-radius: 25px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+}
+
+.componentes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.componente {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 2px solid #e9ecef;
+  text-align: left;
+}
+
+.componente h3 {
+  color: #495057;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  text-align: center;
+  border-bottom: 2px solid #dee2e6;
+  padding-bottom: 0.5rem;
+}
+
+h2 {
+  color: #555;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+}
+
+input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+button {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  margin: 0.25rem;
+}
+
+button:hover {
+  background: #5a6fd8;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.formulario {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.formulario input {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.formulario button {
+  white-space: nowrap;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  background: white;
+  margin: 0.5rem 0;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+li span {
+  flex: 1;
+  text-align: left;
+}
+
+.sin-tareas {
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+  padding: 2rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 2px dashed #dee2e6;
+}
+
+.lista-tareas {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.gestor-tareas {
+  text-align: center;
+}
+
+.gestor-tareas h2 {
+  text-align: center;
+}
+
+/* Sección del tablero */
+.tablero-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 3px solid #e9ecef;
+}
+
+/* Estilos para el Tablero de Tareas */
+.tablero {
+  text-align: center;
+  margin: 2rem 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 248, 255, 0.95) 100%);
+  padding: 3rem;
+  border-radius: 30px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animación simplificada para mejor rendimiento */
+.tablero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(102, 126, 234, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.tablero h2 {
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  font-size: 3rem;
+  font-weight: 800;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.instrucciones-drag {
+  color: #6c757d;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  font-style: italic;
+  background: rgba(102, 126, 234, 0.1);
+  padding: 12px 20px;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+  position: relative;
+  z-index: 1;
+}
+
+.columnas-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.columna {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1.5rem;
+  min-width: 280px;
+  max-width: 320px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 2px solid #e9ecef;
+}
+
+.columna h3 {
+  color: #495057;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+  text-align: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid;
+}
+
+.columna:nth-child(1) h3 {
+  border-bottom-color: #ffc107;
+  color: #856404;
+}
+
+.columna:nth-child(2) h3 {
+  border-bottom-color: #17a2b8;
+  color: #0c5460;
+}
+
+.columna:nth-child(3) h3 {
+  border-bottom-color: #28a745;
+  color: #155724;
+}
+
+.agregar-tarea {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.agregar-tarea input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 2px solid #dee2e6;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+.agregar-tarea input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+.agregar-tarea button {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  min-width: 40px;
+}
+
+.agregar-tarea button:hover {
+  background: #218838;
+  transform: scale(1.05);
+}
+
+.lista-tareas-columna {
+  min-height: 200px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.tarea-item {
+  background: white;
+  margin: 0.75rem 0;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tarea-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.tarea-texto {
+  flex: 1;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.tarea-botones {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: 0.5rem;
+}
+
+.btn-mover, .btn-eliminar {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-mover:hover {
+  background: #5a6268;
+  transform: scale(1.1);
+}
+
+.btn-eliminar {
+  background: #dc3545;
+}
+
+.btn-eliminar:hover {
+  background: #c82333;
+  transform: scale(1.1);
+}
+
+/* Estilos para la versión simple de Columna */
+.columna-simple {
+  background: rgba(255, 255, 255, 0.98);
+  padding: 25px;
+  border-radius: 20px;
+  min-height: 450px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.columna-simple::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+  border-radius: 20px 20px 0 0;
+}
+
+.columna-simple::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.02) 0%, rgba(118, 75, 162, 0.02) 100%);
+  pointer-events: none;
+}
+
+.columna-simple h2 {
+  color: #2c3e50;
+  margin-bottom: 25px;
+  font-size: 1.6rem;
+  text-align: center;
+  border-bottom: 3px solid;
+  padding-bottom: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Colores específicos para cada columna */
+.columna-simple:nth-child(1) {
+  border-color: #3498db;
+}
+
+.columna-simple:nth-child(1) h2 {
+  border-bottom-color: #3498db;
+  color: #2980b9;
+}
+
+.columna-simple:nth-child(2) {
+  border-color: #f39c12;
+}
+
+.columna-simple:nth-child(2) h2 {
+  border-bottom-color: #f39c12;
+  color: #e67e22;
+}
+
+.columna-simple:nth-child(3) {
+  border-color: #27ae60;
+}
+
+.columna-simple:nth-child(3) h2 {
+  border-bottom-color: #27ae60;
+  color: #229954;
+}
+
+.columna-simple:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.tarea-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.95) 100%);
+  margin: 15px 0;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  transition: all 0.2s ease;
+  border-left: 5px solid #667eea;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.tarea-content {
+  cursor: grab;
+  user-select: none;
+  flex: 1;
+}
+
+.tarea-content:active {
+  cursor: grabbing;
+}
+
+.tarea-card::after {
+  content: '⋮⋮';
+  position: absolute;
+  top: 10px;
+  right: 50px;
+  color: #667eea;
+  font-size: 1.2rem;
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.tarea-card:hover::after {
+  opacity: 0.7;
+}
+
+.tarea-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.03) 0%, rgba(118, 75, 162, 0.03) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tarea-card:hover::before {
+  opacity: 1;
+}
+
+.tarea-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.3);
+  border-left-color: #5a6fd8;
+}
+
+.tarea-card p {
+  margin: 0 0 15px 0;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #2c3e50;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+/* Estilos para el componente NuevaTarea */
+.nueva-tarea-container {
+  background: rgba(255, 255, 255, 0.98);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  margin-bottom: 30px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.nueva-tarea-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+  border-radius: 20px 20px 0 0;
+}
+
+.input-nueva-tarea {
+  flex: 1;
+  padding: 15px 20px;
+  border: 2px solid rgba(102, 126, 234, 0.2);
+  border-radius: 15px;
+  font-size: 1.1rem;
+  transition: all 0.2s ease;
+  background: rgba(248, 250, 252, 0.9);
+  position: relative;
+  z-index: 1;
+}
+
+.input-nueva-tarea:focus {
+  outline: none;
+  border-color: #667eea;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1), 0 8px 25px rgba(102, 126, 234, 0.15);
+  transform: translateY(-2px);
+}
+
+.btn-agregar-tarea {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+/* Efecto shimmer simplificado para botón agregar */
+.btn-agregar-tarea:hover {
+  background: linear-gradient(135deg, #5a6fd8 0%, #6a4c93 50%, #e085f0 100%);
+}
+
+.btn-agregar-tarea:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+}
+
+.btn-agregar-tarea:active {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.botones-tarea {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.botones-mover {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.btn-mover-estado {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Efecto shimmer simplificado */
+.btn-mover-estado:hover {
+  background: linear-gradient(135deg, #5a6fd8 0%, #6a4c93 50%, #e085f0 100%);
+}
+
+.btn-mover-estado:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn-mover-estado:active {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.btn-eliminar-tarea {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 50%, #a93226 100%);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+  position: relative;
+  min-width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: auto;
+  flex-shrink: 0;
+}
+
+/* Efecto shimmer simplificado para botón eliminar */
+.btn-eliminar-tarea:hover {
+  background: linear-gradient(135deg, #d63031 0%, #a93226 50%, #7d1a1a 100%);
+}
+
+.btn-eliminar-tarea:hover {
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+}
+
+.btn-eliminar-tarea:active {
+  transform: translateY(-1px) scale(1.05);
+}
+
+/* Estilos para Drag and Drop */
+.tarea-dragging {
+  opacity: 0.5;
+  transform: rotate(5deg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3) !important;
+  z-index: 1000;
+}
+
+.tarea-card {
+  cursor: grab;
+  user-select: none;
+}
+
+.tarea-card:active {
+  cursor: grabbing;
+}
+
+.tarea-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.3);
+  border-left-color: #5a6fd8;
+}
+
+/* Indicador de zona de drop */
+.columna-simple {
+  transition: all 0.3s ease;
+}
+
+.columna-simple[data-droppable="true"] {
+  background: rgba(102, 126, 234, 0.1);
+  border-color: #667eea;
+  transform: scale(1.02);
+}
+
+/* Animación simplificada para mejor rendimiento */
+.tarea-card {
+  transition: all 0.2s ease;
+}
+
+/* Efecto de hover mejorado para drag */
+.tarea-card:hover .botones-tarea {
+  opacity: 1;
+}
+
+.botones-tarea {
+  transition: opacity 0.3s ease;
+}
+
+/* Responsive para drag and drop */
+@media (max-width: 768px) {
+  .tarea-card {
+    cursor: grab;
+    touch-action: none;
+  }
+  
+  .tarea-card:active {
+    cursor: grabbing;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .tablero {
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+  
+  .tablero h2 {
+    font-size: 2rem;
+  }
+  
+  .columnas-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0.5rem;
+  }
+  
+  .columna, .columna-simple {
+    width: 100%;
+    max-width: none;
+  }
+  
+  .nueva-tarea-container {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+  }
+  
+  .input-nueva-tarea {
+    width: 100%;
+  }
+  
+  .btn-agregar-tarea {
+    width: 100%;
+  }
+  
+  .botones-tarea {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .botones-mover {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  
+  .btn-mover-estado {
+    flex: 1;
+    min-width: 100px;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+  
+  .btn-eliminar-tarea {
+    align-self: center;
+    min-width: 50px;
+    height: 35px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tablero h2 {
+    font-size: 1.8rem;
+  }
+  
+  .columna-simple h2 {
+    font-size: 1.2rem;
+  }
+  
+  .tarea-card p {
+    font-size: 0.9rem;
+  }
+}
